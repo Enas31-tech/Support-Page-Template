@@ -1,11 +1,18 @@
 # Changelog
 
+## 1.0.6
+
+- Clarify that the three bank/postal QR codes can be scanned with any supported banking or payment app.
+- Explain that visitors can switch the selector above to view another payment method.
+- Refine the payment reminder to ask users to verify transaction details and recipient in their app.
+- Keep all PayPal wording and checkout behavior unchanged.
+
 ## 1.0.5
 
 - Replace the four-card grid with an interactive payment-method selector and one focused payment panel.
 - Add keyboard-operable tabs and responsive QR presentation.
 - Restore the original PayPal checkout button and exact payment URL alongside its supplied QR image.
-- Keep the three bank/postal QR images unchanged and display only the selected method.
+- Keep the original QR images for the three bank/postal methods.
 - Retain local assets, recipient-data minimization, and the no-backend/no-tracking architecture.
 
 ## 1.0.4
