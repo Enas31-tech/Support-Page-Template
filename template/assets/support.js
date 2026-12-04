@@ -14,15 +14,6 @@
     return path;
   }
 
-  function safeHttpsUrl(value) {
-    try {
-      const url = new URL(text(value));
-      return url.protocol === "https:" ? url.href : "";
-    } catch {
-      return "";
-    }
-  }
-
   function addText(parent, tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -33,16 +24,9 @@
 
   function renderMethod(method) {
     if (!method || method.enabled !== true) return null;
-
     const name = text(method.name);
-    const recipient = text(method.recipient);
-    const type = text(method.type);
-    if (!name || !recipient || !["link", "qr"].includes(type)) return null;
-
     const imagePath = safeLocalImagePath(method.image);
-    const url = type === "link" ? safeHttpsUrl(method.url) : "";
-    if (type === "link" && !url) return null;
-    if (type === "qr" && !imagePath) return null;
+    if (!name || !imagePath) return null;
 
     const card = document.createElement("article");
     card.className = "method-card";
@@ -51,35 +35,21 @@
     const description = text(method.description);
     if (description) addText(card, "p", "method-description", description);
 
-    if (imagePath) {
-      const imageLink = document.createElement("a");
-      imageLink.className = "qr-link";
-      imageLink.href = imagePath;
-      imageLink.target = "_blank";
-      imageLink.rel = "noopener noreferrer";
-      imageLink.setAttribute("aria-label", "開啟 " + name + " 的 QR 圖片原檔");
+    const imageLink = document.createElement("a");
+    imageLink.className = "qr-link";
+    imageLink.href = imagePath;
+    imageLink.target = "_blank";
+    imageLink.rel = "noopener noreferrer";
+    imageLink.setAttribute("aria-label", "開啟 " + name + " 的 QR 圖片原檔");
 
-      const image = document.createElement("img");
-      image.className = "qr-image";
-      image.src = imagePath;
-      image.alt = name + " 收款 QR Code";
-      image.loading = "lazy";
-      imageLink.appendChild(image);
-      card.appendChild(imageLink);
-      image.addEventListener("error", () => imageLink.remove(), { once: true });
-    }
-
-    addText(card, "p", "recipient", "收款人：" + recipient);
-
-    if (url) {
-      const link = document.createElement("a");
-      link.className = "action-link";
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "前往支付頁面";
-      card.appendChild(link);
-    }
+    const image = document.createElement("img");
+    image.className = "qr-image";
+    image.src = imagePath;
+    image.alt = name + " QR Code，掃描後前往相應付款帳戶";
+    image.loading = "lazy";
+    imageLink.appendChild(image);
+    card.appendChild(imageLink);
+    image.addEventListener("error", () => imageLink.remove(), { once: true });
     return card;
   }
 
