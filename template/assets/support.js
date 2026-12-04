@@ -16,8 +16,8 @@
 
   function safeHomeUrl(value) {
     const url = text(value, "../");
-    if (!url || url.startsWith("//") || /[\\u0000-\\u001f\\u007f]/.test(url)) return "../";
-    if (/^https?:\\/\\//i.test(url) || /^(?:\\.{1,2}\\/|\\/|#)/.test(url)) return url;
+    if (!url || url.startsWith("//") || /[\u0000-\u001f\u007f]/.test(url)) return "../";
+    if (/^https?:\/\//i.test(url) || /^(?:\.{1,2}\/|\/|#)/.test(url)) return url;
     return "../";
   }
 
