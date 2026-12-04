@@ -49,7 +49,7 @@
     image.loading = "lazy";
     imageLink.appendChild(image);
     card.appendChild(imageLink);
-    image.addEventListener("error", () => imageLink.remove(), { once: true });
+    image.addEventListener("error", () => { card.remove(); if (!root.querySelector(".method-card")) { root.replaceChildren(); addText(root, "p", "empty-state", "支持方式正在整理中。專案功能仍可免費使用。"); } }, { once: true });
     return card;
   }
 
