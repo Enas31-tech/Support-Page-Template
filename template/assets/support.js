@@ -65,7 +65,7 @@
     addText(copy, "p", "payment-description",
       item.method.type === "online"
         ? "使用 PayPal 安全付款，也可以掃描右側 QR Code。"
-        : "開啟對應的銀行或郵局 App，掃描 QR Code 完成轉帳。");
+        : "可使用任一支援掃碼付款的銀行或支付 App 掃描 QR Code；切換上方選項即可查看其他付款方式。");
 
     if (item.method.type === "online" && item.method.paymentUrl === PAYPAL_PAYMENT_URL) {
       const action = document.createElement("a");
