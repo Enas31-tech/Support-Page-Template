@@ -2,6 +2,7 @@
   "use strict";
 
   const config = window.SUPPORT_CONFIG || {};
+  const sharedPayments = window.SUPPORT_PAYMENTS;
   const root = document.getElementById("methods");
   const text = (value, fallback = "") =>
     typeof value === "string" ? value.trim() : fallback;
@@ -94,7 +95,7 @@
   document.getElementById("project-home").href = homeUrl;
   document.getElementById("footer-home").href = homeUrl;
 
-  const methods = Array.isArray(config.methods) ? config.methods : [];
+  const methods = Array.isArray(sharedPayments) ? sharedPayments : [];
   let count = 0;
   methods.forEach((method) => {
     const card = renderMethod(method);
@@ -107,6 +108,6 @@
   if (count === 0) {
     root.replaceChildren();
     addText(root, "p", "empty-state",
-      "目前尚未設定可用的支持方式。專案功能仍可免費使用。");
+      "支持方式正在整理中。專案功能仍可免費使用。");
   }
 })();
