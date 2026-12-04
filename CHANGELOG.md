@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5
+
+- Replace the four-card grid with an interactive payment-method selector and one focused payment panel.
+- Add keyboard-operable tabs and responsive QR presentation.
+- Restore the original PayPal checkout button and exact payment URL alongside its supplied QR image.
+- Keep the three bank/postal QR images unchanged and display only the selected method.
+- Retain local assets, recipient-data minimization, and the no-backend/no-tracking architecture.
+
 ## 1.0.4
 
 - Remove the visible loading placeholder from the initial page markup.
