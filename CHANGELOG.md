@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8
+
+- Fix an invalid JavaScript line-break escape in the payment-panel renderer that prevented the payment selector from initializing.
+- Restore payment method visibility and switching on mobile and desktop.
+
 ## 1.0.7
 
 - Add locally rendered bank/postal brand marks to the payment selector and selected payment panel.
