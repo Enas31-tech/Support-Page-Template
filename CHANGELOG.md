@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Validate project home navigation URLs separately from local QR image paths.
+- Allow safe HTTP(S) project-home links while rejecting unsafe or protocol-relative URLs.
+
+
 ## 1.0.2
 
 - Use the four uploaded original QR image filenames and paths under `template/assets/`.
