@@ -29,6 +29,11 @@
     return node;
   }
 
+  function showEmptyState() {
+    root.replaceChildren();
+    addText(root, "p", "empty-state", "目前沒有可顯示的支持方式。");
+  }
+
   function renderMethod(method) {
     if (!method || method.enabled !== true) return null;
     const name = text(method.name);
@@ -56,7 +61,10 @@
     image.loading = "lazy";
     imageLink.appendChild(image);
     card.appendChild(imageLink);
-    image.addEventListener("error", () => { card.remove(); if (!root.querySelector(".method-card")) { root.replaceChildren(); addText(root, "p", "empty-state", "支持方式正在整理中。專案功能仍可免費使用。"); } }, { once: true });
+    image.addEventListener("error", () => {
+      card.remove();
+      if (!root.querySelector(".method-card")) showEmptyState();
+    }, { once: true });
     return card;
   }
 
@@ -82,9 +90,6 @@
     }
   });
 
-  if (count === 0) {
-    root.replaceChildren();
-    addText(root, "p", "empty-state",
-      "支持方式正在整理中。專案功能仍可免費使用。");
-  }
+  if (count === 0) showEmptyState();
+  root.setAttribute("aria-busy", "false");
 })();
