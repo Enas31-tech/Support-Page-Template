@@ -1,12 +1,18 @@
 # Changelog
 
+## 1.0.2
+
+- Use the four uploaded original QR image filenames and paths under `template/assets/`.
+- Verify all four image files are readable from the feature branch.
+- Align the integration guide's directory tree with the actual uploaded filenames.
+- Keep the support page independent of a `payment/` subdirectory.
+
 ## 1.0.1
 
 - Display PayPal and the full names of the three confirmed banks/postal provider.
 - Keep recipient names and account numbers off the support page.
 - Hide a payment method if its local QR image fails to load.
 - Keep QR image paths local to each project's support-page copy.
-- Original QR image binaries are pending repository upload and have not yet been verified.
 
 ## 1.0.0
 
