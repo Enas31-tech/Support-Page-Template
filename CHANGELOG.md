@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7
+
+- Add locally rendered bank/postal brand marks to the payment selector and selected payment panel.
+- Standardize the page heading and browser title to 「請我喝咖啡」 across projects.
+- Keep PayPal copy, original checkout URL, and QR behavior unchanged.
+- Keep the original QR image files and local-only asset architecture unchanged.
+
 ## 1.0.6
 
 - Clarify that the three bank/postal QR codes can be scanned with any supported banking or payment app.
