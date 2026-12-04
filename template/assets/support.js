@@ -14,6 +14,13 @@
     return path;
   }
 
+  function safeHomeUrl(value) {
+    const url = text(value, "../");
+    if (!url || url.startsWith("//") || /[\\u0000-\\u001f\\u007f]/.test(url)) return "../";
+    if (/^https?:\\/\\//i.test(url) || /^(?:\\.{1,2}\\/|\\/|#)/.test(url)) return url;
+    return "../";
+  }
+
   function addText(parent, tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -61,7 +68,7 @@
   document.getElementById("footer-project").textContent =
     text(config.footerText, "感謝你的支持。");
 
-  const homeUrl = safeLocalImagePath(text(config.homeUrl, "../")) || "../";
+  const homeUrl = safeHomeUrl(config.homeUrl);
   document.getElementById("project-home").href = homeUrl;
   document.getElementById("footer-home").href = homeUrl;
 
