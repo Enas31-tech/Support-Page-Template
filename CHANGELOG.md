@@ -1,10 +1,15 @@
 # Changelog
 
+## 1.0.4
+
+- Remove the visible loading placeholder from the initial page markup.
+- Simplify the payment notice and remove the unwanted free-use statement.
+- Redesign the responsive layout with a four-column desktop payment grid and consistent QR display frames.
+
 ## 1.0.3
 
 - Validate project home navigation URLs separately from local QR image paths.
 - Allow safe HTTP(S) project-home links while rejecting unsafe or protocol-relative URLs.
-
 
 ## 1.0.2
 
