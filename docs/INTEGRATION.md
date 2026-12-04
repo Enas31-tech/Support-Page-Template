@@ -13,7 +13,7 @@
 
 ## 專案目錄
 
-將 `template/` 內完整內容複製到專案的 `support/`：
+將 `template/` 內完整內容複製到專案的 `support/`。付款圖片目前沿用使用者上傳的原始檔名，實際目錄如下：
 
 ```text
 support/
@@ -23,28 +23,27 @@ support/
 └── assets/
     ├── support.css
     ├── support.js
-    └── payment/
-        ├── paypal.png
-        ├── ctbc-822.png
-        ├── bot-004.png
-        └── post-700.png
+    ├── 請我喝咖啡-pay pla qrcode.png
+    ├── 中信QR.png
+    ├── 台銀QR.png
+    └── 郵局QR.png
 ```
 
 ## 專案設定與共用付款資料
 
 - `config.js`：只設定該專案的名稱、首頁 URL、介紹及頁尾文案。
-- `payments.js`：集中設定共用付款方式的顯示名稱（使用 PayPal 或對應銀行／機構全名）及本地 QR 圖片路徑。
+- `payments.js`：集中設定共用付款方式的顯示名稱及本地 QR 圖片路徑；路徑必須與 `assets/` 內實際檔名完全一致。
 - 不需要也不得填入收款人名稱或帳號。
 - QR 圖片必須使用使用者提供的原始檔，不可重繪、裁切 QR 區域或重新生成。
-- QR 圖片必須存放於各專案自己的 `support/` 目錄內，避免 runtime 依賴外部儲存服務。
+- QR 圖片必須存放於各專案自己的 `support/assets/` 目錄內，避免 runtime 依賴外部儲存服務。
 - 圖片未取得或路徑未設定時，該付款方式不顯示。
 
 ## 更新共用模板
 
-1. 記錄目前專案使用的模板 Tag。
-2. 將共用版本的 `index.html`、`payments.js`、`assets/support.css`、`assets/support.js` 及付款素材同步到專案。
+1. 記錄目前專案使用的模板版本。
+2. 將共用版本的 `index.html`、`payments.js`、`assets/support.css`、`assets/support.js` 及四張付款素材同步到專案。
 3. 保留各專案自己的 `config.js`，不得覆蓋專案名稱、介紹及首頁連結。
-4. 在專案的 `support/TEMPLATE-VERSION` 記錄使用的版本 Tag。
+4. 在專案的 `support/TEMPLATE-VERSION` 記錄使用的版本。
 5. 以開發分支提交並建立 PR；不得未經審查直接發布。
 
 ## 驗收
