@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.9
+
+- Remove bank/postal logos from payment selector labels and the selected payment panel to improve text clarity.
+- Keep PayPal presentation, all payment names, supplied QR images, and payment links unchanged.
+
 ## 1.0.8
 
 - Fix an invalid JavaScript line-break escape in the payment-panel renderer that prevented the payment selector from initializing.
