@@ -31,6 +31,40 @@
     return node;
   }
 
+  function createBankLogo(key) {
+    if (!key || key === "paypal") return null;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 184 44");
+    svg.setAttribute("class", "bank-logo");
+    svg.setAttribute("role", "img");
+    const labels = { ctbc: "中國信託商業銀行標誌", bot: "臺灣銀行標誌", post: "中華郵政標誌" };
+    svg.setAttribute("aria-label", labels[key] || "銀行標誌");
+    const add = (tag, attrs, value) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([name, val]) => el.setAttribute(name, val));
+      if (value) el.textContent = value;
+      svg.appendChild(el);
+    };
+    if (key === "ctbc") {
+      add("circle", {cx:21,cy:22,r:18,fill:"#d9272e"});
+      add("text", {x:21,y:24,fill:"#fff","font-size":5.2,"font-weight":700,"text-anchor":"middle"}, "We are");
+      add("text", {x:21,y:30,fill:"#fff","font-size":5.2,"font-weight":700,"text-anchor":"middle"}, "family");
+      add("text", {x:48,y:21,fill:"#008b78","font-size":15,"font-weight":800}, "CTBC BANK");
+      add("text", {x:48,y:34,fill:"#4d665f","font-size":10,"font-weight":700}, "中國信託");
+    } else if (key === "bot") {
+      add("circle", {cx:21,cy:22,r:17,fill:"none",stroke:"#8b1e3f","stroke-width":2.5});
+      add("path", {d:"M21 9 L25 17 L33 22 L25 27 L21 35 L17 27 L9 22 L17 17 Z",fill:"#8b1e3f"});
+      add("text", {x:48,y:21,fill:"#8b1e3f","font-size":15,"font-weight":800}, "BANK OF TAIWAN");
+      add("text", {x:48,y:34,fill:"#6f263d","font-size":10,"font-weight":700}, "臺灣銀行");
+    } else if (key === "post") {
+      add("circle", {cx:21,cy:22,r:17,fill:"none",stroke:"#17649b","stroke-width":3});
+      add("text", {x:21,y:28,fill:"#d7282f","font-size":19,"font-weight":800,"text-anchor":"middle"}, "郵");
+      add("text", {x:48,y:21,fill:"#16845a","font-size":15,"font-weight":800}, "中華郵政");
+      add("text", {x:48,y:34,fill:"#55766a","font-size":9,"font-weight":700}, "CHUNGHWA POST");
+    }
+    return svg;
+  }
+
   function createPayment(method, index) {
     const name = text(method.name);
     const imagePath = safeLocalImagePath(method.image);
@@ -61,7 +95,7 @@
     const copy = document.createElement("div");
     copy.className = "payment-copy";
     addText(copy, "p", "payment-kicker", item.method.type === "online" ? "ONLINE PAYMENT" : "SCAN TO PAY");
-    addText(copy, "h3", "", item.name);
+    const bankLogo = createBankLogo(item.method.logo);\n    if (bankLogo) { bankLogo.classList.add("payment-bank-logo"); copy.appendChild(bankLogo); }\n    addText(copy, "h3", "", item.name);
     addText(copy, "p", "payment-description",
       item.method.type === "online"
         ? "使用 PayPal 安全付款，也可以掃描右側 QR Code。"
