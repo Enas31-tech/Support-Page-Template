@@ -8,21 +8,21 @@ window.SUPPORT_PAYMENTS = [
   {
     enabled: true,
     name: "PayPal",
-    image: "assets/payment/paypal.png"
+    image: "assets/請我喝咖啡-pay pla qrcode.png"
   },
   {
     enabled: true,
     name: "中國信託商業銀行",
-    image: "assets/payment/ctbc-822.png"
+    image: "assets/中信QR.png"
   },
   {
     enabled: true,
     name: "臺灣銀行",
-    image: "assets/payment/bot-004.png"
+    image: "assets/台銀QR.png"
   },
   {
     enabled: true,
     name: "中華郵政",
-    image: "assets/payment/post-700.png"
+    image: "assets/郵局QR.png"
   }
 ];
