@@ -77,7 +77,7 @@
       copy.appendChild(action);
       addText(copy, "p", "payment-footnote", "付款金額、幣別及收款資訊以 PayPal 頁面為準。");
     } else {
-      addText(copy, "p", "payment-footnote", "掃描前請確認已選擇正確的付款方式。");
+      addText(copy, "p", "payment-footnote", "付款前請於 App 確認交易資訊及付款對象。");
     }
 
     const stage = document.createElement("div");
