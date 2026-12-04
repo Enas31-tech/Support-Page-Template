@@ -45,9 +45,8 @@ a:focus-visible, button:focus-visible {
 .methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .method-card { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
 .method-card h3 { margin: 0 0 5px; font-size: 1.18rem; }
-.method-description, .recipient { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.method-description { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
 .method-description { margin: 0 0 14px; }
-.recipient { margin: 12px 0 0; }
 .qr-link { display: block; width: min(100%, 220px); margin: 16px auto 0; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: white; }
 .qr-image { display: block; width: 100%; height: auto; }
 .action-link { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; margin-top: 12px; padding: 10px 17px; border-radius: 12px; background: var(--accent); color: white; font-weight: 700; text-decoration: none; }
