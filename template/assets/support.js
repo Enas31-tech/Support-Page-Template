@@ -100,7 +100,12 @@
     const copy = document.createElement("div");
     copy.className = "payment-copy";
     addText(copy, "p", "payment-kicker", item.method.type === "online" ? "ONLINE PAYMENT" : "SCAN TO PAY");
-    const bankLogo = createBankLogo(item.method.logo);\n    if (bankLogo) { bankLogo.classList.add("payment-bank-logo"); copy.appendChild(bankLogo); }\n    addText(copy, "h3", "", item.name);
+    const bankLogo = createBankLogo(item.method.logo);
+    if (bankLogo) {
+      bankLogo.classList.add("payment-bank-logo");
+      copy.appendChild(bankLogo);
+    }
+    addText(copy, "h3", "", item.name);
     addText(copy, "p", "payment-description",
       item.method.type === "online"
         ? "使用 PayPal 安全付款，也可以掃描右側 QR Code。"
