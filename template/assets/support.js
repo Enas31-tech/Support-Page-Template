@@ -78,8 +78,13 @@
     button.setAttribute("aria-controls", "payment-panel");
     button.setAttribute("aria-selected", "false");
     button.tabIndex = -1;
-    addText(button, "strong", "", name);
-    addText(button, "span", "", method.type === "online" ? "線上付款" : "銀行／郵局轉帳");
+    const brand = document.createElement("span");
+    brand.className = "method-brand";
+    const logo = createBankLogo(method.logo);
+    if (logo) brand.appendChild(logo);
+    addText(brand, "strong", "", name);
+    button.appendChild(brand);
+    addText(button, "span", "method-kind", method.type === "online" ? "線上付款" : "銀行／郵局轉帳");
 
     button.addEventListener("click", () => selectPayment(index));
     optionsRoot.appendChild(button);
@@ -139,9 +144,8 @@
     panel.setAttribute("aria-busy", "false");
   }
 
-  const projectName = text(config.projectName, "本專案");
-  document.title = "支持「" + projectName + "」";
-  document.getElementById("page-title").textContent = "支持「" + projectName + "」";
+  document.title = "請我喝咖啡";
+  document.getElementById("page-title").textContent = "請我喝咖啡";
   document.getElementById("intro").textContent =
     text(config.intro, "如果這個專案對你有幫助，歡迎自由支持後續開發與維護。");
   document.getElementById("footer-project").textContent =
