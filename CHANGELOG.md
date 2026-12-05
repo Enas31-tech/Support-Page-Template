@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Remove project names and project-specific copy from the shared support-page content and browser title.
+- Standardize the support-page heading, introduction, and footer across projects.
+- Limit project-specific configuration to the return-home URL.
+- Define project-specific visual styling and artwork as the only differentiation between support pages.
+- Keep payment methods, original QR images, PayPal checkout URL, and payment behavior unchanged.
+
 ## 1.0.9
 
 - Remove bank/postal logos from payment selector labels and the selected payment panel to improve text clarity.
