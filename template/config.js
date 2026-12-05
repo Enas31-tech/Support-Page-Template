@@ -4,5 +4,5 @@
  * Differentiate each project's page through its own visual styling and assets.
  */
 window.SUPPORT_CONFIG = {
-  homeUrl: "../"
+  homeUrl: "https://github.com/Enas31-tech?tab=repositories"
 };
