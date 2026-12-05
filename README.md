@@ -4,7 +4,7 @@
 
 ## 目前版本
 
-- Template version：**1.0.9**
+- Template version：**1.1.0**
 - 開發分支：`feat/support-template-v1`
 - GitHub Pages 預覽：[開啟支持頁](https://enas31-tech.github.io/Support-Page-Template/template/)
 
@@ -20,12 +20,12 @@
 
 將 `template/` 內的完整內容複製到各專案的 `support/` 目錄。
 
-- `config.js`：只放各專案自己的名稱、首頁連結、介紹及頁尾文字。
+- `config.js`：只設定各專案自己的返回首頁連結。
 - `payments.js`：共用付款方式及付款圖片路徑。
-- `assets/`：版面樣式、互動程式及四張付款 QR 圖片。
+- `assets/support.css` 與視覺素材：各專案可自行調整，作為頁面之間唯一的識別差異。
 - `TEMPLATE-VERSION`：記錄該專案使用的模板版本。
 
-各專案應保留自己的完整 `/support/` 副本，不在執行時向本 Repository 載入資源。
+各專案的支持頁標題、說明及頁尾文案保持一致，不顯示專案名稱；專案之間只透過視覺設計區分。各專案應保留自己的完整 `/support/` 副本，不在執行時向本 Repository 載入資源。
 
 詳細步驟請參閱 [整合指南](docs/INTEGRATION.md)。
 
