@@ -1,12 +1,20 @@
-# Support Page Template
+<div align="center">
+
+# 共用打賞頁模板
+### Support Page Template
 
 可複製到 Enas31-tech 各專案使用的靜態支持頁模板。
 
+<a href="https://enas31-tech.github.io/Support-Page-Template/template/"><img src="docs/images/preview-button.svg" alt="開啟支持頁預覽" width="280" height="64"></a>
+
+[整合指南](docs/INTEGRATION.md) · [更新紀錄](CHANGELOG.md)
+
+</div>
+
 ## 目前版本
 
-- Template version：**1.1.0**
-- 開發分支：`feat/support-template-v1`
-- GitHub Pages 預覽：[開啟支持頁](https://enas31-tech.github.io/Support-Page-Template/template/)
+- Template version：**1.1.1**
+- 正式來源分支：`main`
 
 ## 功能
 
@@ -27,7 +35,6 @@
 
 各專案的支持頁標題、說明及頁尾文案保持一致，不顯示專案名稱；專案之間只透過視覺設計區分。各專案應保留自己的完整 `/support/` 副本，不在執行時向本 Repository 載入資源。
 
-詳細步驟請參閱 [整合指南](docs/INTEGRATION.md)。
 
 ## 安全與設計原則
 
@@ -38,6 +45,3 @@
 - 不重繪、不裁切、不重新生成原始 QR 圖片。
 - 停用或資料不完整的付款方式不得顯示。
 
-## 版本紀錄
-
-請參閱 [CHANGELOG.md](CHANGELOG.md)。
