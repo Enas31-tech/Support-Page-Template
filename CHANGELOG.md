@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Add a root entry that leads to the existing support page preview and a larger README preview button.
+- Improve navigation, payment selector touch targets, text contrast and mobile wrapping; remove duplicate return navigation.
+- Use the approved `銀行／掃碼轉帳` label. Keep payment configuration, original QR images, and PayPal checkout unchanged.
+
 ## 1.1.0
 
 - Remove project names and project-specific copy from the shared support-page content and browser title.
